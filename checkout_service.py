@@ -62,14 +62,11 @@ def count_paid(cart: list[dict]) -> int:
 def average_order_value(total: float, count: int) -> float:
     # When a promo zeroes the paid count, this raises ZeroDivisionError.
     logger.info("Dividing total %.2f by count %d", total, count)
-    return total / count
+    return total / count if count else 0.0
 
 
 @observe(name="apply_promo", type="tool")
 def apply_promo(cart: list[dict]) -> int:
-    # Buggy promo: marks everything unpaid, so count_paid becomes 0 downstream.
-    for item in cart:
-        item["paid"] = False
     return count_paid(cart)
 
 
